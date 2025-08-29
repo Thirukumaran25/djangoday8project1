@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Home</title>
+</head>
+<body>
+    <h1>Welcome to the Blog!</h1>
+    <a href="{% url 'post-create' %}">Create a new post</a>
+    <hr>
+    <h2>Latest Posts</h2>
+    {% for post in posts %}
+        <article>
+            <h3><a href="{% url 'post-detail' post.pk %}">{{ post.title }}</a></h3>
+            <p>By {{ post.author.username }} on {{ post.created_at|date:"F d, Y" }}</p>
+            <p>{{ post.content|truncatewords:50 }}</p>
+        </article>
+        <hr>
+    {% endfor %}
+</body>
+</html>
